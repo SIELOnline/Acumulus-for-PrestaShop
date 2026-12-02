@@ -50,7 +50,7 @@ class Acumulus extends Module
         /**
          * PrestaShop Note: maximum version length = 8, so do not use alpha or beta.
          */
-        $this->version = '8.7.3';
+        $this->version = '8.7.2';
         $this->name = 'acumulus';
         $this->tab = 'billing_invoicing';
         $this->author = 'Acumulus';
@@ -530,24 +530,14 @@ class Acumulus extends Module
     {
         $output = '';
         foreach ($messageCollection->getMessages(Severity::RealMessages) as $message) {
-            switch ($message->getSeverity()) {
-                case Severity::Success:
-                    $output .= $this->displayConfirmation($message->format(Message::Format_PlainWithSeverity));
-                    break;
-                case Severity::Info:
-                case Severity::Notice:
-                    $output .= $this->displayInformation($message->format(Message::Format_PlainWithSeverity));
-                    break;
-                case Severity::Warning:
-                    $output .= $this->displayWarning($message->format(Message::Format_PlainWithSeverity));
-                    break;
-                case Severity::Error:
-                case Severity::Exception:
-                    $output .= $this->displayError($message->format(Message::Format_PlainWithSeverity));
-                    break;
-                default:
-                    assert(false, 'Unknown severity ' . $message->getSeverity());
-            }
+            $formattedMessage = $message->format(Message::Format_PlainWithSeverity);
+            $output .= match ($message->getSeverity()) {
+                Severity::Success => $this->displayConfirmation($formattedMessage),
+                Severity::Info, Severity::Notice => $this->displayInformation($formattedMessage),
+                Severity::Warning => $this->displayWarning($formattedMessage),
+                Severity::Error, Severity::Exception => $this->displayError($formattedMessage),
+                default => 'Unknown severity: ' . $message->getSeverity(),
+            };
         }
         return $output;
     }

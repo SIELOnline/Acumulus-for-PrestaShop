@@ -24,9 +24,7 @@ class AcumulusTestsBootstrap
         error_reporting(E_ALL);
 
         // Ensure server variable is set for email functions.
-        if (!isset($_SERVER['SERVER_NAME'])) {
-            $_SERVER['SERVER_NAME'] = 'localhost';
-        }
+        $_SERVER['SERVER_NAME'] ??= 'localhost';
 
         // Init PrestaShop.
         $this->initPrestaShop();

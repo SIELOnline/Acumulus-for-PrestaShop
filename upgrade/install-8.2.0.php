@@ -28,12 +28,12 @@ function upgrade_module_8_2_0(/*Acumulus $object*/): bool
     $tableName = _DB_PREFIX_ . 'acumulus_entry';
     try {
         $resultDrop = Db::getInstance()->execute("ALTER TABLE `$tableName` DROP INDEX `acumulus_idx_entry_id`");
-    } catch (PrestaShopException $e) {
+    } catch (PrestaShopException) {
         $resultDrop = false;
     }
     try {
         $resultCreate = Db::getInstance()->execute("CREATE INDEX `acumulus_idx_entry_id` ON `$tableName` (`entry_id`)");
-    } catch (PrestaShopException $e) {
+    } catch (PrestaShopException) {
         $resultCreate = false;
     }
     return $resultCreate;
