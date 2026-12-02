@@ -40,18 +40,14 @@ class AdminAcumulusInvoiceController extends BaseAdminAcumulusController
     public function ajaxProcess(): bool
     {
         // Check where the ajax call came from.
-        if (isset($_POST['area'])) {
-            switch ($_POST['area']) {
-                case 'acumulus-invoice':
-                    $this->processSave();
-                    break;
-                default:
-                    $this->jsonError('Error: Area parameter of ajax request unknown to Acumulus.');
-            }
-        } else {
+        if (($_POST['area'] ?? '') === 'acumulus-invoice') {
+            $this->processSave();
+        } elseif (!isset($_POST['area'])) {
             $this->jsonError('Error: No area parameter in ajax request for Acumulus.');
+        } else {
+            $this->jsonError('Error: Area parameter of ajax request unknown to Acumulus.');
         }
-        // We do not use the json feature of PS as it gives several warnings.
+        // We do not use the JSON feature of PS as it gives several warnings.
 //        $this->json = true;
         header('Content-Type: application/json;charset=utf-8');
         return true;
@@ -93,9 +89,7 @@ class AdminAcumulusInvoiceController extends BaseAdminAcumulusController
         // - Warning:  count(): Parameter must be an array or an object that
         //   implements Countable in ...
         foreach (['errors', 'warnings', 'informations', 'confirmations'] as $type) {
-            if (!is_array($this->$type)) {
-                $this->$type = (array) $this->$type;
-            }
+            $this->$type = (array) $this->$type;
             $this->context->smarty->assign($type, array_unique($this->$type));
         }
 
