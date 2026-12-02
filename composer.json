@@ -2,7 +2,7 @@
     "name": "siel/acumulus-prestashop",
     "description": "Integrates PrestaShop with your Siel Acumulus online administration",
     "type": "prestashop-module",
-    "version": "8.7.3",
+    "version": "8.7.4",
     "license": [
         "GPL-3.0"
     ],
@@ -10,21 +10,21 @@
     "authors": [
         {
             "name": "Buro RaDer",
-            "homepage": "https://burorader.com",
+            "homepage": "https://burorader.com/",
             "role": "developer"
         },
         {
             "name": "SIEL",
-            "homepage": "https://siel.nl",
+            "homepage": "https://siel.nl/",
             "role": "copyright owner"
         }
     ],
     "require": {
         "php": "^8.2",
-        "siel/acumulus": "^8.7.3"
+        "siel/acumulus": "^8.7.4"
     },
     "require-dev": {
-        "phpunit/phpunit": "^9"
+        "phpunit/phpunit": "^10"
     },
     "autoload-dev": {
         "psr-4": {
